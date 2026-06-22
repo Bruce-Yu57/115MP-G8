@@ -586,13 +586,14 @@ function showResults(){
     const explR=q.expl.replace(/\$([^$]+)\$/g,function(_,m){
       try{return katex.renderToString(m,{throwOnError:false});}catch(e){return m;}
     });
+    const figHtml=q.fig?`<div style="margin:10px 0;border:1px solid var(--border);border-radius:8px;overflow:hidden;max-width:400px;"><img src="${FIGS[q.fig]}" style="width:100%;display:block;"></div>`:'';
     html+=`<div class="res-item ${ok?'ok':'err'}">
       <div class="res-header">
         <span class="res-no">第 ${q.id} 題｜${q.topic}</span>
         <span class="res-badge ${ok?'ok':'err'}">${ok?'✅ 答對':'❌ 你選 '+ua+'，正解 '+q.ans}</span>
       </div>
       <div class="res-q-stem">${tex(q.stem)}</div>
-      <div class="expl">${explR}</div>
+      <div class="expl">${figHtml}${explR}</div>
     </div>`;
   });
   html+=`<button class="btn-retry" onclick="location.reload()">🔄 重新練習</button>`;
